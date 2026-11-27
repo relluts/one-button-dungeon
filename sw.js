@@ -1,4 +1,4 @@
-const CACHE_NAME = 'one-button-dungeon-v2';
+const CACHE_NAME = 'one-button-dungeon-v3';
 const ASSETS = [
   './',
   './index.html',
