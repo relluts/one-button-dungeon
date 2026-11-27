@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f17" />
+  <meta name="theme-color" content="#0b0d14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>One-Button Dungeon</title>
@@ -23,8 +23,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #0d0f17;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0d14;
+      font-family: Georgia, "Times New Roman", serif;
       touch-action: none;
     }
 
@@ -34,15 +34,24 @@
       height: 100%;
     }
 
+    /* Ornate Steel & Gold Top HUD */
     #hud {
       position: fixed;
-      top: env(safe-area-inset-top, 14px);
-      left: 0;
-      right: 0;
-      padding: 14px 20px;
+      top: env(safe-area-inset-top, 0px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 14px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: linear-gradient(180deg, #252b38 0%, #151922 85%, #0d1017 100%);
+      border-bottom: 3px solid #475569;
+      border-left: 2px solid #334155;
+      border-right: 2px solid #334155;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       pointer-events: none;
       z-index: 10;
     }
@@ -50,63 +59,125 @@
     .stat-group {
       display: flex;
       flex-direction: column;
+      min-width: 96px;
     }
 
     .label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      color: #64748b;
-      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #facc15;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
     }
 
     #hearts {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .heart-gem {
       font-size: 22px;
-      letter-spacing: 3px;
-      margin-top: 2px;
+      line-height: 1;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .heart-full {
       color: #f43f5e;
-      text-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+      text-shadow: 0 0 10px rgba(244, 63, 94, 0.8), 0 2px 2px #000;
+    }
+
+    .heart-empty {
+      color: #334155;
+      text-shadow: 0 1px 1px #000;
+    }
+
+    /* Central Depth Crest */
+    #crest-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -2px;
+    }
+
+    #shield-badge {
+      margin-top: 3px;
+      width: 44px;
+      height: 48px;
+      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+      border: 3px solid #eab308;
+      border-radius: 6px 6px 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(234, 179, 8, 0.35);
     }
 
     #floor-val {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 900;
-      color: #f8fafc;
-      line-height: 1.05;
-      text-align: center;
+      color: #ffffff;
+      text-shadow: 0 2px 4px #000;
     }
 
     #score-box {
       text-align: right;
+      align-items: flex-end;
     }
 
-    #score {
-      font-size: 26px;
-      font-weight: 800;
-      color: #fbbf24;
-      line-height: 1.05;
-    }
-
-    #best {
-      font-size: 12px;
-      font-weight: 700;
-      color: #94a3b8;
+    #score-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       margin-top: 2px;
     }
 
+    .coin-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 65%, #a16207 100%);
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+      display: inline-block;
+    }
+
+    #score {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 4px #000;
+    }
+
+    #best {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+
+    /* Ornate Bottom Control Banner */
     #controls-hint {
       position: fixed;
-      bottom: calc(env(safe-area-inset-bottom, 12px) + 14px);
-      left: 0;
-      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 10px) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 410px;
+      padding: 10px 14px;
       text-align: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.6px;
-      color: #64748b;
+      letter-spacing: 0.4px;
+      color: #facc15;
+      background: linear-gradient(180deg, #1e2430 0%, #11151d 100%);
+      border: 2px solid #475569;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-shadow: 0 2px 3px #000;
       pointer-events: none;
       z-index: 10;
-      text-transform: uppercase;
     }
 
     #overlay {
@@ -118,7 +189,7 @@
       align-items: center;
       text-align: center;
       padding: 24px;
-      background: radial-gradient(circle at center, rgba(13, 15, 23, 0.5) 0%, rgba(13, 15, 23, 0.92) 100%);
+      background: radial-gradient(circle at center, rgba(11, 13, 20, 0.55) 0%, rgba(11, 13, 20, 0.92) 100%);
       z-index: 20;
       pointer-events: none;
       transition: opacity 0.18s ease;
@@ -132,31 +203,35 @@
       font-size: 34px;
       font-weight: 900;
       letter-spacing: 1px;
-      color: #ffffff;
+      color: #facc15;
       text-transform: uppercase;
       margin-bottom: 12px;
-      text-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+      text-shadow: 0 4px 18px rgba(234, 179, 8, 0.45), 0 2px 4px #000;
     }
 
     #subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 16px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #e2e8f0;
       max-width: 300px;
       line-height: 1.5;
       margin-bottom: 28px;
+      text-shadow: 0 2px 6px #000;
     }
 
     .prompt-pill {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 15px 30px;
       border-radius: 999px;
-      background: #fbbf24;
-      color: #0d0f17;
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      border: 2px solid #fef9c3;
+      color: #0f172a;
       font-size: 16px;
       font-weight: 900;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      box-shadow: 0 0 25px rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 28px rgba(234, 179, 8, 0.55);
       animation: pulse 1.6s infinite ease-in-out;
     }
 
@@ -170,20 +245,20 @@
   <div id="hud">
     <div class="stat-group">
       <div class="label">Health</div>
-      <div id="hearts">♥♥♥</div>
+      <div id="hearts"></div>
     </div>
-    <div class="stat-group">
-      <div class="label" style="text-align:center;">Depth</div>
-      <div id="floor-val">1</div>
+    <div id="crest-wrap">
+      <div class="label">Depth</div>
+      <div id="shield-badge"><span id="floor-val">1</span></div>
     </div>
     <div class="stat-group" id="score-box">
       <div class="label">Gold</div>
-      <div id="score">0</div>
+      <div id="score-row"><span class="coin-icon"></span><span id="score">0</span></div>
       <div id="best">BEST 0</div>
     </div>
   </div>
 
-  <div id="controls-hint">Tap: Step &amp; Strike &nbsp;•&nbsp; Hold: Shift Lane</div>
+  <div id="controls-hint">Tap: Step &amp; Strike &nbsp;&bull;&nbsp; Hold: Shift Lane</div>
 
   <div id="overlay">
     <h1 id="title">One-Button Dungeon</h1>
@@ -222,7 +297,7 @@
         osc.type = type;
         osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + duration);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume = vol, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -253,41 +328,61 @@
     const HOLD_THRESHOLD_MS = 180;
     const HOLD_REPEAT_MS = 230;
 
-    let state = 'START'; // START | PLAYING | GAMEOVER
+    let state = 'START';
     let hp = 3;
     const MAX_HP = 3;
     let depth = 1;
     let gold = 0;
     let bestGold = parseInt(localStorage.getItem('obd_best_gold') || '0', 10);
     let lastDeathTime = 0;
+    let animClock = 0;
 
     bestEl.textContent = `BEST ${bestGold}`;
 
-    // Player state
     const player = {
-      lane: 1,         // 0, 1, 2
+      lane: 1,
       visualLane: 1,
-      row: 0,          // world row index (increases as player climbs)
+      row: 0,
       visualRow: 0,
       slashAnim: 0,
       hurtAnim: 0
     };
 
-    let entities = [];   // enemies, gold, potions, traps
+    let entities = [];
     let particles = [];
     let floatingTexts = [];
     let lasers = [];
+    let embers = [];
     let shakeTime = 0;
     let highestGeneratedRow = 0;
 
-    // Input tracking (Tap vs Hold)
     let pointerDown = false;
-    let downTimestamp = 0;
     let holdTriggered = false;
     let holdInterval = null;
 
+    function initEmbers() {
+      embers = [];
+      for (let i = 0; i < 28; i++) {
+        embers.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vy: 18 + Math.random() * 32,
+          vx: (Math.random() - 0.5) * 14,
+          size: 1.5 + Math.random() * 2.5,
+          alpha: 0.3 + Math.random() * 0.7
+        });
+      }
+    }
+    initEmbers();
+
     function updateHUD() {
-      heartsEl.textContent = '♥'.repeat(Math.max(0, hp)) + '♡'.repeat(Math.max(0, MAX_HP - hp));
+      let html = '';
+      for (let i = 0; i < MAX_HP; i++) {
+        html += i < hp
+          ? '<span class="heart-gem heart-full">&#9829;</span>'
+          : '<span class="heart-gem heart-empty">&#9829;</span>';
+      }
+      heartsEl.innerHTML = html;
       floorEl.textContent = depth;
       scoreEl.textContent = gold;
       if (gold > bestGold) {
@@ -297,10 +392,10 @@
       }
     }
 
-    function spawnParticles(lane, row, color, count = 12) {
+    function spawnParticles(lane, row, color, count = 14) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 1.5 + Math.random() * 4.5;
+        const speed = 1.4 + Math.random() * 4.2;
         particles.push({
           lane,
           row,
@@ -308,7 +403,7 @@
           vy: Math.sin(angle) * speed,
           life: 1,
           color,
-          size: 3 + Math.random() * 3
+          size: 2.5 + Math.random() * 3.5
         });
       }
     }
@@ -318,10 +413,9 @@
     }
 
     function generateRow(rowIdx) {
-      if (rowIdx <= 2) return; // Safe starting zone
+      if (rowIdx <= 2) return;
 
       const difficulty = Math.min(1, rowIdx / 65);
-      // Pick 1 or 2 lanes to populate, always leaving at least 1 open path
       const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
       const count = (rowIdx % 3 === 0 && Math.random() < 0.45 + difficulty * 0.35) ? 2 : 1;
 
@@ -330,19 +424,14 @@
         const roll = Math.random();
 
         if (roll < 0.22) {
-          // Gold coin
           entities.push({ type: 'GOLD', lane, visualLane: lane, row: rowIdx, visualRow: rowIdx });
         } else if (roll < 0.27 && hp < MAX_HP) {
-          // Heart potion
           entities.push({ type: 'POTION', lane, visualLane: lane, row: rowIdx, visualRow: rowIdx });
         } else if (roll < 0.58) {
-          // Slime (stationary blocker, 1 HP)
-          entities.push({ type: 'SLIME', lane, visualLane: lane, row: rowIdx, visualRow: rowIdx, hp: 1 });
+          entities.push({ type: 'SLIME', lane, visualLane: lane, row: rowIdx, visualRow: rowIdx, hp: 1, maxHp: 1 });
         } else if (roll < 0.82) {
-          // Goblin (marches down 1 tile per beat)
-          entities.push({ type: 'GOBLIN', lane, visualLane: lane, row: rowIdx, visualRow: rowIdx, hp: 1 });
+          entities.push({ type: 'GOBLIN', lane, visualLane: lane, row: rowIdx, visualRow: rowIdx, hp: 1, maxHp: 1 });
         } else {
-          // Archer (telegraphs laser on odd beats, fires on even beats)
           entities.push({
             type: 'ARCHER',
             lane,
@@ -350,6 +439,7 @@
             row: rowIdx,
             visualRow: rowIdx,
             hp: 1,
+            maxHp: 1,
             aiming: rowIdx % 2 === 0
           });
         }
@@ -408,10 +498,8 @@
     function shiftLane() {
       if (state !== 'PLAYING') return;
       const nextLane = (player.lane + 1) % LANES;
-      // Check if an enemy is directly beside us in that lane
       const sideEntity = getEntityAt(nextLane, player.row);
       if (sideEntity && isEnemy(sideEntity)) {
-        // Bump-attack side enemy instead of walking into it
         defeatEnemy(sideEntity);
       } else {
         player.lane = nextLane;
@@ -428,7 +516,6 @@
       const frontEntity = getEntityAt(player.lane, targetRow);
 
       if (frontEntity && isEnemy(frontEntity)) {
-        // Strike enemy in front without advancing into its tile yet
         defeatEnemy(frontEntity);
       } else {
         player.row = targetRow;
@@ -456,9 +543,9 @@
       entities = entities.filter(e => e !== enemy);
       const reward = enemy.type === 'ARCHER' ? 3 : enemy.type === 'GOBLIN' ? 2 : 1;
       gold += reward;
-      const color = enemy.type === 'ARCHER' ? '#c084fc' : enemy.type === 'GOBLIN' ? '#fb923c' : '#4ade80';
-      spawnParticles(enemy.lane, enemy.row, color, 16);
-      addFloatingText(enemy.lane, enemy.row, `+${reward}G`, '#fbbf24');
+      const color = enemy.type === 'ARCHER' ? '#c084fc' : enemy.type === 'GOBLIN' ? '#84cc16' : '#4ade80';
+      spawnParticles(enemy.lane, enemy.row, color, 18);
+      addFloatingText(enemy.lane, enemy.row, `+${reward}G`, '#fde047');
       playSound(420, 680, 'square', 0.11, 0.11);
       vibrate(18);
       updateHUD();
@@ -468,12 +555,12 @@
       entities = entities.filter(e => e !== item);
       if (item.type === 'GOLD') {
         gold += 5;
-        spawnParticles(item.lane, item.row, '#fbbf24', 12);
-        addFloatingText(item.lane, item.row, '+5G', '#fbbf24');
+        spawnParticles(item.lane, item.row, '#fde047', 16);
+        addFloatingText(item.lane, item.row, '+5G', '#fde047');
         playSound(580, 880, 'sine', 0.14, 0.12);
       } else if (item.type === 'POTION') {
         hp = Math.min(MAX_HP, hp + 1);
-        spawnParticles(item.lane, item.row, '#f43f5e', 14);
+        spawnParticles(item.lane, item.row, '#f43f5e', 16);
         addFloatingText(item.lane, item.row, '+1 ♥', '#f43f5e');
         playSound(440, 740, 'triangle', 0.18, 0.14);
       }
@@ -482,8 +569,6 @@
 
     function advanceEnemyBeat() {
       if (state !== 'PLAYING') return;
-
-      // Process enemies from bottom to top
       const sorted = [...entities].sort((a, b) => a.row - b.row);
 
       for (const e of sorted) {
@@ -500,11 +585,9 @@
           }
         } else if (e.type === 'ARCHER') {
           if (e.aiming) {
-            // Fire down the lane!
             lasers.push({ lane: e.lane, fromRow: e.row, toRow: player.row - 1, life: 1 });
             playSound(720, 220, 'sawtooth', 0.14, 0.1);
             if (e.lane === player.lane && e.row > player.row) {
-              // Check if another enemy blocks the shot
               const blocker = entities.find(other =>
                 other !== e && isEnemy(other) && other.lane === e.lane && other.row < e.row && other.row > player.row
               );
@@ -520,11 +603,9 @@
         }
       }
 
-      // Prune entities far behind player
       entities = entities.filter(e => e.row >= player.row - 2);
     }
 
-    // Input Handlers
     function clearHoldTimer() {
       if (holdInterval) {
         clearInterval(holdInterval);
@@ -551,7 +632,6 @@
       }
 
       pointerDown = true;
-      downTimestamp = performance.now();
       holdTriggered = false;
 
       clearHoldTimer();
@@ -605,12 +685,11 @@
       }
     });
 
-    // Rendering Helpers
     function getBoardMetrics() {
-      const boardWidth = Math.min(W - 32, 390);
+      const boardWidth = Math.min(W - 36, 384);
       const cellSize = boardWidth / LANES;
       const left = (W - boardWidth) * 0.5;
-      const baseScreenY = H * 0.76;
+      const baseScreenY = H * 0.77;
       return { boardWidth, cellSize, left, baseScreenY };
     }
 
@@ -620,12 +699,513 @@
       return { x, y };
     }
 
+    // =========================================================
+    // CUSTOM 2D SPRITE & DUNGEON TILE RENDERERS
+    // =========================================================
+
+    function drawDungeonTile(x, y, size, lane, row, isPlayerLane) {
+      const half = size * 0.5;
+      const tx = x - half;
+      const ty = y - half;
+      const isBrickTile = lane === 1 || (row + lane) % 3 === 0;
+
+      // Lava glow backing underneath tile gaps
+      ctx.save();
+      ctx.shadowColor = 'rgba(249, 115, 22, 0.35)';
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = isBrickTile ? '#2b313e' : '#322b29';
+      ctx.beginPath();
+      ctx.roundRect(tx + 2, ty + 2, size - 4, size - 4, 8);
+      ctx.fill();
+      ctx.restore();
+
+      // Inner stone surface gradient
+      const grad = ctx.createLinearGradient(tx, ty, tx, ty + size);
+      if (isBrickTile) {
+        grad.addColorStop(0, '#3a4252');
+        grad.addColorStop(1, '#232834');
+      } else {
+        grad.addColorStop(0, '#443a36');
+        grad.addColorStop(1, '#292220');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(tx + 4, ty + 4, size - 8, size - 8, 6);
+      ctx.fill();
+
+      // Stone texture details (cobblestone bricks vs cracked earth + moss)
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(tx + 4, ty + 4, size - 8, size - 8, 6);
+      ctx.clip();
+
+      if (isBrickTile) {
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.lineWidth = 2;
+        const rows = 4;
+        const rowH = (size - 8) / rows;
+        for (let r = 1; r < rows; r++) {
+          const ly = ty + 4 + r * rowH;
+          ctx.beginPath();
+          ctx.moveTo(tx + 4, ly);
+          ctx.lineTo(tx + size - 4, ly);
+          ctx.stroke();
+
+          const offset = (r % 2) * (size * 0.25) + ((row * 17) % 14);
+          ctx.beginPath();
+          ctx.moveTo(tx + 12 + offset, ly - rowH);
+          ctx.lineTo(tx + 12 + offset, ly);
+          ctx.stroke();
+        }
+        // Moss patches along stone seams
+        ctx.fillStyle = 'rgba(74, 124, 58, 0.48)';
+        ctx.beginPath();
+        ctx.ellipse(tx + size * 0.3, ty + size - 10, 12, 4, 0.2, 0, Math.PI * 2);
+        ctx.ellipse(tx + size * 0.72, ty + 14, 9, 3.5, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Cracked earthen slab lines
+        ctx.strokeStyle = 'rgba(20, 16, 15, 0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tx + 10, ty + size * 0.35);
+        ctx.lineTo(tx + size * 0.45, ty + size * 0.42);
+        ctx.lineTo(tx + size * 0.65, ty + size * 0.28);
+        ctx.moveTo(tx + size * 0.45, ty + size * 0.42);
+        ctx.lineTo(tx + size * 0.55, ty + size * 0.75);
+        ctx.stroke();
+      }
+
+      // Top highlight bevel
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(tx + 5, ty + 5, size - 10, size - 10);
+      ctx.restore();
+
+      // Molten lava rim border
+      ctx.strokeStyle = isPlayerLane ? 'rgba(251, 146, 60, 0.7)' : 'rgba(234, 88, 12, 0.42)';
+      ctx.lineWidth = isPlayerLane ? 2.2 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(tx + 2, ty + 2, size - 4, size - 4, 8);
+      ctx.stroke();
+    }
+
+    function drawSideWalls(m) {
+      const wallW = Math.max(14, (W - m.boardWidth) * 0.5);
+      // Left wall
+      const leftGrad = ctx.createLinearGradient(0, 0, m.left, 0);
+      leftGrad.addColorStop(0, '#090b10');
+      leftGrad.addColorStop(1, '#1e2430');
+      ctx.fillStyle = leftGrad;
+      ctx.fillRect(0, 0, m.left, H);
+
+      // Right wall
+      const rightGrad = ctx.createLinearGradient(m.left + m.boardWidth, 0, W, 0);
+      rightGrad.addColorStop(0, '#1e2430');
+      rightGrad.addColorStop(1, '#090b10');
+      ctx.fillStyle = rightGrad;
+      ctx.fillRect(m.left + m.boardWidth, 0, wallW, H);
+
+      // Stone wall trim blocks
+      ctx.strokeStyle = '#0f131a';
+      ctx.lineWidth = 2;
+      const step = m.cellSize * 0.65;
+      const offsetY = (player.visualRow * m.cellSize) % step;
+      for (let y = -step + offsetY; y < H + step; y += step) {
+        ctx.strokeRect(m.left - 14, y, 14, step);
+        ctx.strokeRect(m.left + m.boardWidth, y, 14, step);
+      }
+    }
+
+    function drawCoinSprite(x, y, r, count = 1) {
+      const offsets = count > 1 ? [{ dx: -6, dy: 4 }, { dx: 6, dy: 2 }, { dx: 0, dy: -5 }] : [{ dx: 0, dy: 0 }];
+      for (const o of offsets) {
+        const cx = x + o.dx;
+        const cy = y + o.dy;
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + r * 0.45, r * 0.55, r * 0.25, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Coin rim
+        ctx.fillStyle = '#b45309';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 2, r * 0.52, r * 0.36, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Gold face
+        const g = ctx.createLinearGradient(cx - r * 0.5, cy - r * 0.4, cx + r * 0.5, cy + r * 0.4);
+        g.addColorStop(0, '#fef08a');
+        g.addColorStop(0.5, '#facc15');
+        g.addColorStop(1, '#ca8a04');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * 0.52, r * 0.36, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#fef9c3';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+
+    function drawPotionSprite(x, y, r) {
+      const bob = Math.sin(animClock * 4) * 2.5;
+      const py = y + bob;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.75, r * 0.5, r * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glass flask bulb
+      const grad = ctx.createRadialGradient(x - r * 0.2, py - r * 0.1, 2, x, py + 2, r * 0.65);
+      grad.addColorStop(0, '#fda4af');
+      grad.addColorStop(0.45, '#e11d48');
+      grad.addColorStop(1, '#881337');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, py + 3, r * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Bottle neck & cork
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x - r * 0.16, py - r * 0.65, r * 0.32, r * 0.28);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(x - r * 0.13, py - r * 0.82, r * 0.26, r * 0.2);
+
+      // Specular shine
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath();
+      ctx.ellipse(x - r * 0.22, py - r * 0.05, r * 0.11, r * 0.2, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawSlimeSprite(x, y, r) {
+      const squish = Math.sin(animClock * 5) * 0.07;
+      const rx = r * (1.12 + squish);
+      const ry = r * (0.95 - squish);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.62, rx * 0.95, r * 0.28, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer glowing slime dome
+      ctx.save();
+      ctx.shadowColor = 'rgba(74, 222, 128, 0.55)';
+      ctx.shadowBlur = 12;
+      const grad = ctx.createRadialGradient(x - rx * 0.25, y - ry * 0.3, 4, x, y + 4, rx * 1.15);
+      grad.addColorStop(0, '#bef264');
+      grad.addColorStop(0.55, '#22c55e');
+      grad.addColorStop(1, '#14532d');
+      ctx.fillStyle = grad;
+
+      ctx.beginPath();
+      ctx.moveTo(x - rx, y + ry * 0.5);
+      ctx.bezierCurveTo(x - rx * 1.05, y - ry * 0.95, x + rx * 1.05, y - ry * 0.95, x + rx, y + ry * 0.5);
+      ctx.quadraticCurveTo(x + rx * 0.5, y + ry * 0.75, x, y + ry * 0.62);
+      ctx.quadraticCurveTo(x - rx * 0.5, y + ry * 0.75, x - rx, y + ry * 0.5);
+      ctx.fill();
+      ctx.restore();
+
+      // Rim highlight
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // Glossy top shine
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.beginPath();
+      ctx.ellipse(x - rx * 0.36, y - ry * 0.38, rx * 0.22, ry * 0.11, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Angry yellow eyes
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.ellipse(x - rx * 0.26, y - ry * 0.05, 5, 4, 0.3, 0, Math.PI * 2);
+      ctx.ellipse(x + rx * 0.26, y - ry * 0.05, 5, 4, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#052e16';
+      ctx.beginPath();
+      ctx.arc(x - rx * 0.24, y - ry * 0.05, 2, 0, Math.PI * 2);
+      ctx.arc(x + rx * 0.24, y - ry * 0.05, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Scowling mouth
+      ctx.strokeStyle = '#052e16';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(x, y + ry * 0.32, rx * 0.25, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      // Mini HP bar under Slime
+      const barW = r * 1.5;
+      const barY = y + r * 0.85;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x - barW * 0.5, barY, barW, 5);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(x - barW * 0.5 + 1, barY + 1, barW - 2, 3);
+    }
+
+    function drawGoblinSprite(x, y, r) {
+      const bounce = Math.abs(Math.sin(animClock * 6)) * 2.5;
+      const gy = y - bounce;
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.72, r * 0.75, r * 0.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Jagged Iron Cleaver (left hand)
+      ctx.save();
+      ctx.translate(x - r * 0.65, gy + 2);
+      ctx.rotate(-0.45);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-4, 4);
+      ctx.lineTo(-6, -r * 0.85);
+      ctx.lineTo(5, -r * 0.65);
+      ctx.lineTo(4, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Armored torso & leather belt
+      ctx.fillStyle = '#475569';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(x - r * 0.45, gy - r * 0.05, r * 0.9, r * 0.68, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(x - r * 0.45, gy + r * 0.35, r * 0.9, r * 0.16);
+      ctx.fillStyle = '#eab308';
+      ctx.fillRect(x - 4, gy + r * 0.34, 8, r * 0.18);
+
+      // Pointed Goblin Ears
+      ctx.fillStyle = '#65a30d';
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.38, gy - r * 0.42);
+      ctx.lineTo(x - r * 0.95, gy - r * 0.58);
+      ctx.lineTo(x - r * 0.42, gy - r * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x + r * 0.38, gy - r * 0.42);
+      ctx.lineTo(x + r * 0.95, gy - r * 0.58);
+      ctx.lineTo(x + r * 0.42, gy - r * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Goblin Head
+      const headGrad = ctx.createRadialGradient(x - 4, gy - r * 0.45, 2, x, gy - r * 0.35, r * 0.52);
+      headGrad.addColorStop(0, '#a3e635');
+      headGrad.addColorStop(1, '#3f6212');
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.arc(x, gy - r * 0.36, r * 0.46, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Fierce red/amber eyes & fangs
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(x - 8, gy - r * 0.42, 5, 3);
+      ctx.fillRect(x + 3, gy - r * 0.42, 5, 3);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(x - 5, gy - r * 0.18);
+      ctx.lineTo(x - 3, gy - r * 0.26);
+      ctx.lineTo(x - 1, gy - r * 0.18);
+      ctx.moveTo(x + 1, gy - r * 0.18);
+      ctx.lineTo(x + 3, gy - r * 0.26);
+      ctx.lineTo(x + 5, gy - r * 0.18);
+      ctx.fill();
+    }
+
+    function drawArcherSprite(x, y, r, aiming) {
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.72, r * 0.72, r * 0.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dark Violet Cloak Body
+      const cloakGrad = ctx.createLinearGradient(x, y - r * 0.8, x, y + r * 0.75);
+      cloakGrad.addColorStop(0, '#7e22ce');
+      cloakGrad.addColorStop(1, '#3b0764');
+      ctx.fillStyle = cloakGrad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.8;
+
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 0.82);
+      ctx.lineTo(x + r * 0.58, y + r * 0.68);
+      ctx.lineTo(x - r * 0.58, y + r * 0.68);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Shadowed Hood Opening
+      ctx.fillStyle = '#090514';
+      ctx.beginPath();
+      ctx.ellipse(x, y - r * 0.34, r * 0.3, r * 0.26, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glowing Eyes inside Hood
+      ctx.fillStyle = aiming ? '#f43f5e' : '#e879f9';
+      ctx.shadowColor = aiming ? '#f43f5e' : '#e879f9';
+      ctx.shadowBlur = 8;
+      ctx.fillRect(x - 7, y - r * 0.38, 5, 3);
+      ctx.fillRect(x + 2, y - r * 0.38, 5, 3);
+      ctx.shadowBlur = 0;
+
+      // Recurve Bow held horizontally forward
+      ctx.strokeStyle = '#c084fc';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(x, y - r * 0.05, r * 0.78, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.stroke();
+
+      // Bowstring
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.68, y + r * 0.3);
+      ctx.lineTo(x, y - r * 0.12);
+      ctx.lineTo(x + r * 0.68, y + r * 0.3);
+      ctx.stroke();
+
+      if (aiming) {
+        ctx.fillStyle = '#f43f5e';
+        ctx.font = '900 15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('!', x, y - r - 8);
+      }
+    }
+
+    function drawKnightSprite(x, y, r, slashAnim, hurtAnim) {
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.78, r * 0.85, r * 0.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Round Steel Shield (left side)
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(x - r * 0.62, y + r * 0.12, r * 0.44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing Rune Greatsword (right side)
+      ctx.save();
+      const swingAngle = slashAnim > 0 ? -1.4 + (1 - slashAnim) * 2.2 : 0.42;
+      ctx.translate(x + r * 0.58, y + r * 0.15);
+      ctx.rotate(swingAngle);
+
+      // Blade glow
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 14;
+      const bladeGrad = ctx.createLinearGradient(0, 0, 0, -r * 1.45);
+      bladeGrad.addColorStop(0, '#0284c7');
+      bladeGrad.addColorStop(0.5, '#7dd3fc');
+      bladeGrad.addColorStop(1, '#ffffff');
+      ctx.fillStyle = bladeGrad;
+      ctx.beginPath();
+      ctx.moveTo(-5, 0);
+      ctx.lineTo(-6, -r * 1.25);
+      ctx.lineTo(0, -r * 1.52);
+      ctx.lineTo(6, -r * 1.25);
+      ctx.lineTo(5, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Crossguard & hilt
+      ctx.fillStyle = '#eab308';
+      ctx.fillRect(-10, -2, 20, 5);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(-3, 3, 6, 10);
+      ctx.restore();
+
+      // Armored Torso & Pauldrons (Back-view heroic stance facing dungeon)
+      const armorGrad = ctx.createLinearGradient(x - r * 0.6, y - r * 0.2, x + r * 0.6, y + r * 0.7);
+      armorGrad.addColorStop(0, hurtAnim > 0 ? '#f43f5e' : '#94a3b8');
+      armorGrad.addColorStop(1, hurtAnim > 0 ? '#881337' : '#334155');
+      ctx.fillStyle = armorGrad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.roundRect(x - r * 0.56, y - r * 0.12, r * 1.12, r * 0.78, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Great Helm
+      const helmGrad = ctx.createLinearGradient(x - r * 0.45, y - r * 0.75, x + r * 0.45, y);
+      helmGrad.addColorStop(0, '#cbd5e1');
+      helmGrad.addColorStop(1, '#475569');
+      ctx.fillStyle = helmGrad;
+      ctx.beginPath();
+      ctx.roundRect(x - r * 0.44, y - r * 0.74, r * 0.88, r * 0.74, [14, 14, 6, 6]);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing Cyan Helmet Crest / Visor
+      ctx.fillStyle = '#38bdf8';
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 10;
+      ctx.fillRect(x - 3, y - r * 0.68, 6, r * 0.58);
+      ctx.fillRect(x - r * 0.3, y - r * 0.42, r * 0.6, 5);
+      ctx.shadowBlur = 0;
+
+      // Wide Radiant Sword Slash Arc
+      if (slashAnim > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(224, 242, 254, ${slashAnim})`;
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 10 * slashAnim;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(x, y - r * 0.35, r * 1.65, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // =========================================================
+    // MAIN LOOP
+    // =========================================================
+
     let lastTime = performance.now();
     resetGame();
 
     function update(dt) {
+      animClock += dt;
       if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
-      if (player.slashAnim > 0) player.slashAnim = Math.max(0, player.slashAnim - dt * 6);
+      if (player.slashAnim > 0) player.slashAnim = Math.max(0, player.slashAnim - dt * 5.5);
       if (player.hurtAnim > 0) player.hurtAnim = Math.max(0, player.hurtAnim - dt * 4);
 
       player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 18);
@@ -636,18 +1216,27 @@
         e.visualRow += (e.row - e.visualRow) * Math.min(1, dt * 16);
       }
 
+      for (const em of embers) {
+        em.y -= em.vy * dt;
+        em.x += em.vx * dt;
+        if (em.y < -10) {
+          em.y = H + 10;
+          em.x = Math.random() * W;
+        }
+      }
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
         pt.lane += pt.vx * dt * 0.4;
         pt.row += pt.vy * dt * 0.4;
-        pt.life -= dt * 2.5;
+        pt.life -= dt * 2.4;
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
-        ft.row += dt * 1.1;
-        ft.life -= dt * 1.5;
+        ft.row += dt * 1.05;
+        ft.life -= dt * 1.4;
         if (ft.life <= 0) floatingTexts.splice(i, 1);
       }
 
@@ -659,7 +1248,7 @@
 
     function draw() {
       ctx.save();
-      ctx.fillStyle = '#0d0f17';
+      ctx.fillStyle = '#0b0d14';
       ctx.fillRect(0, 0, W, H);
 
       if (shakeTime > 0) {
@@ -668,141 +1257,67 @@
       }
 
       const m = getBoardMetrics();
+      drawSideWalls(m);
+
       const startRow = Math.floor(player.visualRow) - 1;
       const endRow = startRow + VISIBLE_ROWS + 2;
 
-      // Draw Dungeon Floor Tiles
+      // Draw Stone & Lava Dungeon Tiles
       for (let r = startRow; r <= endRow; r++) {
         for (let l = 0; l < LANES; l++) {
           const { x, y } = gridToScreen(l, r, m);
-          const pad = 4;
-          const size = m.cellSize - pad * 2;
-          const isEven = (r + l) % 2 === 0;
-
-          ctx.fillStyle = isEven ? '#151926' : '#191e2e';
-          ctx.beginPath();
-          ctx.roundRect(x - size * 0.5, y - size * 0.5, size, size, 12);
-          ctx.fill();
-
-          // Subtle active lane highlight
-          if (l === player.lane && r >= player.row) {
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.14)';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          }
+          drawDungeonTile(x, y, m.cellSize, l, r, l === player.lane && r >= player.row);
         }
       }
 
-      // Draw Archer Telegraph Sightlines
+      // Draw Archer Red Laser Sightlines
       for (const e of entities) {
         if (e.type === 'ARCHER' && e.aiming) {
           const topPos = gridToScreen(e.visualLane, e.visualRow, m);
           const botPos = gridToScreen(e.visualLane, player.visualRow - 1, m);
           ctx.save();
-          ctx.setLineDash([6, 6]);
-          ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
-          ctx.lineWidth = 3;
+          ctx.shadowColor = '#f43f5e';
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.85)';
+          ctx.lineWidth = 2.5;
           ctx.beginPath();
-          ctx.moveTo(topPos.x, topPos.y);
+          ctx.moveTo(topPos.x, topPos.y + 8);
           ctx.lineTo(botPos.x, botPos.y);
           ctx.stroke();
           ctx.restore();
         }
       }
 
-      // Draw Fired Lasers
+      // Draw Fired Laser Beams
       for (const lz of lasers) {
         const topPos = gridToScreen(lz.lane, lz.fromRow, m);
         const botPos = gridToScreen(lz.lane, lz.toRow, m);
-        ctx.strokeStyle = `rgba(244, 63, 94, ${lz.life})`;
-        ctx.lineWidth = 10 * lz.life;
+        ctx.save();
+        ctx.shadowColor = '#f43f5e';
+        ctx.shadowBlur = 16;
+        ctx.strokeStyle = `rgba(254, 205, 211, ${lz.life})`;
+        ctx.lineWidth = 8 * lz.life;
         ctx.beginPath();
         ctx.moveTo(topPos.x, topPos.y);
         ctx.lineTo(botPos.x, botPos.y);
         ctx.stroke();
+        ctx.restore();
       }
 
-      // Draw Entities (Enemies & Pickups)
-      const radius = m.cellSize * 0.27;
+      // Draw Detailed 2D Entities
+      const radius = m.cellSize * 0.3;
       for (const e of entities) {
         const { x, y } = gridToScreen(e.visualLane, e.visualRow, m);
-
-        if (e.type === 'GOLD') {
-          ctx.fillStyle = '#fbbf24';
-          ctx.shadowColor = 'rgba(251, 191, 36, 0.6)';
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(x, y, radius * 0.62, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        } else if (e.type === 'POTION') {
-          ctx.fillStyle = '#f43f5e';
-          ctx.font = `900 ${Math.round(radius * 1.4)}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('♥', x, y + 2);
-        } else if (e.type === 'SLIME') {
-          ctx.fillStyle = '#4ade80';
-          ctx.beginPath();
-          ctx.arc(x, y + 4, radius, Math.PI, 0);
-          ctx.lineTo(x + radius, y + radius * 0.7);
-          ctx.lineTo(x - radius, y + radius * 0.7);
-          ctx.closePath();
-          ctx.fill();
-          drawEyes(x, y + 2, '#0d0f17');
-        } else if (e.type === 'GOBLIN') {
-          ctx.fillStyle = '#fb923c';
-          ctx.beginPath();
-          ctx.moveTo(x, y - radius);
-          ctx.lineTo(x + radius, y + radius * 0.85);
-          ctx.lineTo(x - radius, y + radius * 0.85);
-          ctx.closePath();
-          ctx.fill();
-          drawEyes(x, y + 4, '#0d0f17');
-        } else if (e.type === 'ARCHER') {
-          ctx.fillStyle = '#c084fc';
-          ctx.beginPath();
-          ctx.moveTo(x, y - radius);
-          ctx.lineTo(x + radius, y);
-          ctx.lineTo(x, y + radius);
-          ctx.lineTo(x - radius, y);
-          ctx.closePath();
-          ctx.fill();
-          drawEyes(x, y, '#0d0f17');
-
-          if (e.aiming) {
-            ctx.fillStyle = '#f43f5e';
-            ctx.font = '900 13px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('!', x, y - radius - 8);
-          }
-        }
+        if (e.type === 'GOLD') drawCoinSprite(x, y, radius, 1);
+        else if (e.type === 'POTION') drawPotionSprite(x, y, radius);
+        else if (e.type === 'SLIME') drawSlimeSprite(x, y, radius);
+        else if (e.type === 'GOBLIN') drawGoblinSprite(x, y, radius);
+        else if (e.type === 'ARCHER') drawArcherSprite(x, y, radius, e.aiming);
       }
 
       // Draw Player Knight
       const pPos = gridToScreen(player.visualLane, player.visualRow, m);
-      ctx.save();
-      ctx.fillStyle = player.hurtAnim > 0 ? '#f43f5e' : '#38bdf8';
-      ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
-      ctx.shadowBlur = 14;
-      ctx.beginPath();
-      ctx.roundRect(pPos.x - radius, pPos.y - radius, radius * 2, radius * 2, 10);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // Knight Visor
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(pPos.x - radius * 0.55, pPos.y - radius * 0.25, radius * 1.1, radius * 0.28);
-
-      // Sword Slash Arc
-      if (player.slashAnim > 0) {
-        ctx.strokeStyle = `rgba(255, 255, 255, ${player.slashAnim})`;
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.arc(pPos.x, pPos.y - m.cellSize * 0.55, radius * 1.3, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
-      }
-      ctx.restore();
+      drawKnightSprite(pPos.x, pPos.y, radius, player.slashAnim, player.hurtAnim);
 
       // Draw Particles
       for (const pt of particles) {
@@ -815,24 +1330,30 @@
       }
       ctx.globalAlpha = 1;
 
-      // Draw Floating Popups
+      // Draw Floating Gold/Damage Text
       for (const ft of floatingTexts) {
         const pos = gridToScreen(ft.lane, ft.row, m);
+        ctx.save();
         ctx.globalAlpha = Math.max(0, ft.life);
-        ctx.fillStyle = ft.color;
-        ctx.font = '900 15px sans-serif';
+        ctx.font = '900 22px Georgia, serif';
         ctx.textAlign = 'center';
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 4;
+        ctx.strokeText(ft.text, pos.x, pos.y);
+        ctx.fillStyle = ft.color;
         ctx.fillText(ft.text, pos.x, pos.y);
+        ctx.restore();
       }
-      ctx.globalAlpha = 1;
+
+      // Ambient Floating Fire Embers
+      for (const em of embers) {
+        ctx.fillStyle = `rgba(251, 146, 60, ${em.alpha * 0.65})`;
+        ctx.beginPath();
+        ctx.arc(em.x, em.y, em.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       ctx.restore();
-    }
-
-    function drawEyes(cx, cy, color) {
-      ctx.fillStyle = color;
-      ctx.fillRect(cx - 7, cy - 2, 4, 4);
-      ctx.fillRect(cx + 3, cy - 2, 4, 4);
     }
 
     function loop(now) {
